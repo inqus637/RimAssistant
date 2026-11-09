@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+
+# IDE / user-specific files
+*.user
+.vs/
+.idea/
+Rider/
+*.pidb
+*.booproj
+*.cache
+
+# OS artifacts
+.DS_Store
+
+# Ensure mod assemblies and required libraries are tracked
+!Libraries/*.dll
+!1.6/Assemblies/*.dll
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Live-run artifacts (screenshots, logs)
+runs/
