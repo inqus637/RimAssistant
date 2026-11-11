@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimAssistant</name>
+  <packageId>inqus.rimassistant</packageId>
+  <author>inqus</author>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>Colony AI assistant powered by an external agent via HTTP and LLM.</description>
+</ModMetaData>

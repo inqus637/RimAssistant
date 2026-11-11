@@ -1,0 +1,3 @@
+[submodule "ModAgent"]
+	path = ModAgent
+	url = https://github.com/inqus637/ModAgent.git

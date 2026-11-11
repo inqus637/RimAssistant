@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MainButtonDef>
+    <defName>RimAssistant_Automations</defName>
+    <label>Automations</label>
+    <description>Colony automations: resource goals are maintained without AI. Data is stored in the save.</description>
+    <tabWindowClass>RimAssistant.UI.MainTabWindow_Automations</tabWindowClass>
+    <order>15</order>
+  </MainButtonDef>
+</Defs>
