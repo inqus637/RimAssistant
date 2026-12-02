@@ -1,0 +1,378 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ModAgent</name>
+    </assembly>
+    <members>
+        <member name="T:ModAgent.Abstractions.AgentLogLevel">
+            <summary>
+            Severity levels for ModAgent diagnostic messages.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.IAgentLogger">
+            <summary>
+            Engine-agnostic logging adapter so host mods can route logs to RimWorld, Bannerlord, Unity, or console.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.NullAgentLogger">
+            <summary>
+            No-op logger used by default when no logger is configured.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.ConsoleAgentLogger">
+            <summary>
+            Logger that writes formatted log entries to <see cref="T:System.Console"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.DelegateAgentLogger">
+            <summary>
+            Logger backed by a user-supplied delegate.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.LlmRequestTelemetry">
+            <summary>
+            Character-level size telemetry measured immediately before sending an <c>LlmRequest</c>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.IAgentObserver">
+            <summary>
+            Observability callbacks for driving in-game UI indicators, progress logs, or telemetry.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.AgentObserverBase">
+            <summary>
+            Convenience base class with no-op virtual implementations of <see cref="T:ModAgent.Abstractions.IAgentObserver"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.IContextProvider">
+            <summary>
+            Supplies transient live game state appended to the tail of each LLM request without polluting session history.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Abstractions.IMainThreadDispatcher">
+            <summary>
+            Marshals tool execution onto the game engine's main thread when a tool has <c>RunOnMainThread = true</c>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.AgentClient">
+            <summary>
+            Main orchestrator executing the KV-cache friendly LLM agent loop with tools, skills, live context, and compaction.
+            </summary>
+        </member>
+        <member name="M:ModAgent.AgentClient.BuildLlmRequestAsync(ModAgent.AgentSession,ModAgent.Skills.LoadSkillTool,System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Builds a KV-cache friendly <see cref="T:ModAgent.Providers.LlmRequest"/> with strict static-to-dynamic ordering:
+            Block 1 (System + sorted skills catalog) -> Block 2 (sorted tools) -> Block 3 (Summary + History) -> Block 4 (Transient Live Context).
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.MaxToolIterations">
+            <summary>
+            Maximum number of tool-calling iterations per turn before stopping or forcing a final answer.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.ForceFinalResponseOnMaxIterations">
+            <summary>
+            When true and <see cref="P:ModAgent.AgentClientOptions.MaxToolIterations"/> is reached, sends one final request without tools to produce a summary answer.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.ParallelToolCalls">
+            <summary>
+            When true, multiple tool calls returned in a single assistant message are executed concurrently via <c>Task.WhenAll</c>.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.MaxToolResultChars">
+            <summary>
+            Maximum character length for a single tool result before truncation. Set to 0 or negative to disable truncation.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.ToolResultTruncator">
+            <summary>
+            Optional custom truncator invoked instead of default substring truncation when a tool result exceeds
+            <see cref="P:ModAgent.AgentClientOptions.MaxToolResultChars"/>. Receives <c>(result, maxChars)</c> and returns the truncated string.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.ThrowIfSessionBusy">
+            <summary>
+            When true, concurrent <c>RunTurnAsync</c> calls on a busy session immediately throw <see cref="T:ModAgent.AgentSessionBusyException"/>
+            instead of waiting in queue on the session lock.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.ToolChoice">
+            <summary>
+            Optional <c>tool_choice</c> passed on requests that include tools. If null, the provider's default applies.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.MaxContextTokens">
+            <summary>
+            Maximum context window size in tokens (used for usage reporting and default compaction threshold).
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.SummaryMessageRole">
+            <summary>
+            Role used when injecting compacted conversation summary into the LLM request.
+            Defaults to <see cref="F:ModAgent.Models.ChatRole.User"/> for broad compatibility across llama.cpp Jinja templates.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.LiveContextMessageRole">
+            <summary>
+            Role used when injecting transient live state (<c>IContextProvider</c>) at the tail of the request.
+            Defaults to <see cref="F:ModAgent.Models.ChatRole.User"/> for broad compatibility across llama.cpp Jinja templates.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.EnableOverflowRecovery">
+            <summary>
+            When true and an <c>IContextCompactor</c> is configured, automatically runs forced compaction and
+            retries when the provider rejects a request for context overflow (HTTP 400/413 context error) or
+            returns <c>finish_reason == "length"</c>.
+            </summary>
+        </member>
+        <member name="P:ModAgent.AgentClientOptions.RollbackIncompleteTurnOnFailure">
+            <summary>
+            When true, cancels or exceptions mid-turn roll back incomplete trailing history mutations
+            (preventing orphaned <c>assistant(tool_calls)</c> messages without matching <c>tool</c> results).
+            </summary>
+        </member>
+        <member name="T:ModAgent.AgentSessionBusyException">
+            <summary>
+            Thrown when a turn is started on an <see cref="T:ModAgent.AgentSession"/> that is already executing another request
+            while <see cref="P:ModAgent.AgentClientOptions.ThrowIfSessionBusy"/> is enabled.
+            </summary>
+        </member>
+        <member name="T:ModAgent.AgentSession">
+            <summary>
+            Persistent, thread-safe conversation state (history, summary, activated skills, token usage) with JSON Save/Load.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.CompactTriggerTokens">
+            <summary>
+            Explicit token threshold to trigger compaction. If null, defaults to 80% of <see cref="P:ModAgent.Compaction.CompactionOptions.MaxContextTokens"/>.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.CompactTargetTokens">
+            <summary>
+            Target token count for kept history + summary after compaction. If null, defaults to 40% of <see cref="P:ModAgent.Compaction.CompactionOptions.MaxContextTokens"/>.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.PreserveLastMessages">
+            <summary>
+            Minimum number of recent messages to always keep uncompacted at the tail of history.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.EnableSoftToolPruning">
+            <summary>
+            When true, <see cref="T:ModAgent.Compaction.ContextCompactor"/> first attempts soft pruning of oldest <c>tool</c> result bodies
+            (replacing them with <see cref="P:ModAgent.Compaction.CompactionOptions.SoftPruningPlaceholder"/>) before falling back to LLM summarization.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SoftPruningPlaceholder">
+            <summary>
+            Replacement text used when soft-pruning old tool results.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.PreserveRecentToolGroups">
+            <summary>
+            Number of most recent <c>assistant (tool_calls)</c> groups protected from soft tool pruning.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummarizationProvider">
+            <summary>
+            Optional dedicated (lighter/faster) provider for summarization. If null, uses the main provider.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummarizationModel">
+            <summary>
+            Optional model override used for summarization requests.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummarizationTemperature">
+            <summary>
+            Optional temperature for summarization requests.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummarizationMaxTokens">
+            <summary>
+            Optional max tokens for the generated summary.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummarizationPrompt">
+            <summary>
+            Optional custom system prompt for the summarizer.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummarizationReasoningEffort">
+            <summary>
+            Optional <c>reasoning_effort</c> override sent on summarization requests so thinking tokens do not
+            exhaust <see cref="P:ModAgent.Compaction.CompactionOptions.SummarizationMaxTokens"/>. Defaults to <c>"none"</c>; set to <c>null</c> or empty to omit.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummarizationExtraBodyParameters">
+            <summary>
+            Optional extra JSON body parameters merged into summarization requests (takes precedence over provider defaults).
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.SummaryBudgetEstimateTokens">
+            <summary>
+            Estimated token size reserved for the generated summary when computing split cut boundaries.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.EnableDeterministicFallback">
+            <summary>
+            When true, falls back to deterministic local history folding into <c>session.Summary</c>
+            if LLM summarization throws or returns an empty response.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.MaxFallbackSummaryChars">
+            <summary>
+            Maximum character length preserved when deterministic fallback updates <c>session.Summary</c>.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Compaction.CompactionOptions.DeterministicFallbackSnippetChars">
+            <summary>
+            Maximum snippet length extracted per assistant/user message during deterministic fallback compaction.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Compaction.ContextCompactor">
+            <summary>
+            Batch context compactor with hysteresis that preserves <c>assistant (tool_calls)</c> / <c>tool (result)</c> groups.
+            Supports configurable summarization parameters, automatic deterministic fallback, and forced overflow compaction.
+            </summary>
+        </member>
+        <member name="M:ModAgent.Compaction.ContextCompactor.SoftPruneOldToolResultsAsync(ModAgent.AgentSession,ModAgent.Tokens.ITokenCounter,System.Int32,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Replaces oldest <c>role="tool"</c> message bodies with <see cref="P:ModAgent.Compaction.CompactionOptions.SoftPruningPlaceholder"/>
+            until tokens reach <paramref name="targetTokens"/>, never touching the most recent
+            <see cref="P:ModAgent.Compaction.CompactionOptions.PreserveRecentToolGroups"/> tool-call group(s).
+            </summary>
+        </member>
+        <member name="M:ModAgent.Compaction.ContextCompactor.FindSafeCutIndex(System.Collections.Generic.IReadOnlyList{ModAgent.Models.ChatMessage},System.Collections.Generic.IReadOnlyList{System.Int32},System.Int32,System.Int32)">
+            <summary>
+            Computes a safe split index in <paramref name="history"/> so that <c>history[0..cutIndex)</c> can be summarized
+            and <c>history[cutIndex..]</c> is preserved without ever splitting an <c>assistant (tool_calls)</c> + <c>tool</c> group.
+            </summary>
+        </member>
+        <member name="M:ModAgent.Compaction.ContextCompactor.TryDeterministicCompact(ModAgent.AgentSession,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Deterministically folds the oldest safe prefix of <paramref name="session"/> into <c>session.Summary</c>
+            without invoking an LLM, preserving <c>assistant(tool_calls)</c>/<c>tool</c> boundaries.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Compaction.IContextCompactor">
+            <summary>
+            Compacts older conversation history into a structured summary using hysteresis thresholds.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Compaction.IOverflowCompactor">
+            <summary>
+            Optional extension of <see cref="T:ModAgent.Compaction.IContextCompactor"/> supporting forced emergency compaction
+            when a provider rejects a request for context overflow or truncates with <c>finish_reason == "length"</c>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Providers.ILlmProvider">
+            <summary>
+            Abstraction over an LLM chat completion backend.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Providers.OpenAiCompatibleProvider">
+            <summary>
+            OpenAI-compatible <c>/v1/chat/completions</c> client supporting llama.cpp, Ollama, LM Studio, OpenAI, etc.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Providers.RetryPolicy">
+            <summary>
+            Configures exponential backoff retries for transient network and HTTP failures.
+            </summary>
+        </member>
+        <member name="P:ModAgent.Providers.RetryPolicy.RetryOnTimeout">
+            <summary>
+            Whether to retry when a request times out (client timeout or HTTP 408).
+            Disabled by default so long LLM timeouts are not multiplied across retry attempts.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Skills.FileSkillProvider">
+            <summary>
+            Discovers and loads <c>SKILL.md</c> files from a directory tree.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Skills.InMemorySkillProvider">
+            <summary>
+            Programmatic in-memory skill registry.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Skills.CompositeSkillProvider">
+            <summary>
+            Combines multiple <see cref="T:ModAgent.Skills.ISkillProvider"/> instances into a single sorted view.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Skills.ISkillProvider">
+            <summary>
+            Provides discoverable skills for Progressive Disclosure (catalog in system prompt, full instructions via <c>load_skill</c>).
+            </summary>
+        </member>
+        <member name="M:ModAgent.Skills.ISkillProvider.GetSkills">
+            <summary>
+            Returns all available skills sorted alphabetically by <see cref="P:ModAgent.Skills.SkillDefinition.Name"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Skills.LoadSkillTool">
+            <summary>
+            Built-in <c>load_skill</c> tool implementing Progressive Disclosure for <see cref="T:ModAgent.Skills.ISkillProvider"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Skills.SkillFrontmatterParser">
+            <summary>
+            Parses <c>SKILL.md</c> files with YAML frontmatter (<c>name</c>, <c>description</c>) and markdown body.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tokens.HeuristicTokenCounter">
+            <summary>
+            Fast offline heuristic token counter calibrated for Latin, Cyrillic, CJK, and JSON payloads.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tokens.ITokenCounter">
+            <summary>
+            Estimates or calculates token counts for text and chat message histories.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tokens.LlamaCppTokenCounter">
+            <summary>
+            Exact token counter using llama.cpp's <c>POST /tokenize</c> endpoint with automatic fallback to <see cref="T:ModAgent.Tokens.HeuristicTokenCounter"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tools.AgentToolAttribute">
+            <summary>
+            Marks a method as an agent tool that can be discovered and registered by <see cref="T:ModAgent.Tools.IToolRegistry"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tools.ToolParamAttribute">
+            <summary>
+            Provides a description (and optional required override) for a tool parameter in generated JSON Schema.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tools.IAgentTool">
+            <summary>
+            Represents a callable tool exposed to the LLM.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tools.JsonSchemaGenerator">
+            <summary>
+            Generates OpenAI-compatible JSON Schema objects for tool method signatures via reflection.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tools.ReflectionAgentTool">
+            <summary>
+            Wraps a reflected instance/static method or delegate as an <see cref="T:ModAgent.Tools.IAgentTool"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tools.DelegateAgentTool">
+            <summary>
+            Simple raw-JSON delegate implementation of <see cref="T:ModAgent.Tools.IAgentTool"/>.
+            </summary>
+        </member>
+        <member name="T:ModAgent.Tools.ToolRegistry">
+            <summary>
+            Thread-safe registry of agent tools supporting attribute-based reflection and imperative registration.
+            Returns tools sorted alphabetically by name for deterministic KV-cache friendly prompts.
+            </summary>
+        </member>
+    </members>
+</doc>
