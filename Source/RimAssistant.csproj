@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>RimAssistant</RootNamespace>
+    <AssemblyName>RimAssistant</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <!-- Output path for Release: output to 1.6/Assemblies -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <OutputPath Condition="Exists('..\1.6') or !Exists('..\..\1.6')">..\1.6\Assemblies\</OutputPath>
+    <OutputPath Condition="Exists('..\..\1.6')">..\..\1.6\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <!-- Default output path for Debug -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4518" />
+    <ProjectReference Include="..\ModAgent\src\ModAgent\ModAgent.csproj" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath Condition="Exists('..\Libraries\Newtonsoft.Json.dll')">..\Libraries\Newtonsoft.Json.dll</HintPath>
+      <HintPath Condition="!Exists('..\Libraries\Newtonsoft.Json.dll')">..\..\Libraries\Newtonsoft.Json.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Knowledge\*.md">
+      <LogicalName>RimAssistant.Knowledge.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);RimAssistant.Tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="RimAssistant.Tests/**" />
+    <None Remove="RimAssistant.Tests/**" />
+    <Content Remove="RimAssistant.Tests/**" />
+  </ItemGroup>
+</Project>

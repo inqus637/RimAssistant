@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MainButtonDef>
+    <defName>RimAssistant_AiChat</defName>
+    <label>AI chat</label>
+    <description>Open the RimAssistant AI chat window.</description>
+    <workerClass>RimAssistant.UI.MainButtonWorker_AiChat</workerClass>
+    <validWithoutMap>true</validWithoutMap>
+    <order>900</order>
+  </MainButtonDef>
+</Defs>

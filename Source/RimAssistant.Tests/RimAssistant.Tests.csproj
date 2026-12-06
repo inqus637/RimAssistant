@@ -1,0 +1,126 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.6.6" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ModAgent\src\ModAgent\ModAgent.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../Core/SafeTruncate.cs" Link="Core/SafeTruncate.cs" />
+    <Compile Include="../Core/ResponseWriter.cs" Link="Core/ResponseWriter.cs" />
+    <Compile Include="../Core/ChatBuffer.cs" Link="Core/ChatBuffer.cs" />
+    <Compile Include="../Core/ConversationStore.cs" Link="Core/ConversationStore.cs" />
+    <Compile Include="../Core/ToolLineFormatter.cs" Link="Core/ToolLineFormatter.cs" />
+    <Compile Include="../Core/AgentLog.cs" Link="Core/AgentLog.cs" />
+    <Compile Include="../Core/AgentLogEntry.cs" Link="Core/AgentLogEntry.cs" />
+    <Compile Include="../Core/AgentJournalFormat.cs" Link="Core/AgentJournalFormat.cs" />
+    <Compile Include="../Core/ApiEnvelope.cs" Link="Core/ApiEnvelope.cs" />
+    <Compile Include="../Core/SnakeCaseContractResolver.cs" Link="Core/SnakeCaseContractResolver.cs" />
+    <Compile Include="../Core/HttpStatusMapper.cs" Link="Core/HttpStatusMapper.cs" />
+    <Compile Include="../Core/RequestGuard.cs" Link="Core/RequestGuard.cs" />
+    <Compile Include="../Core/RequestAdmission.cs" Link="Core/RequestAdmission.cs" />
+    <Compile Include="../Core/RequestBody.cs" Link="Core/RequestBody.cs" />
+    <Compile Include="../Core/ListenerBackoff.cs" Link="Core/ListenerBackoff.cs" />
+    <Compile Include="../Core/AtomicFile.cs" Link="Core/AtomicFile.cs" />
+    <Compile Include="../Core/RpcCallPolicy.cs" Link="Core/RpcCallPolicy.cs" />
+    <Compile Include="../Core/HttpPrefixPolicy.cs" Link="Core/HttpPrefixPolicy.cs" />
+    <Compile Include="../Core/HttpBindProbe.cs" Link="Core/HttpBindProbe.cs" />
+    <Compile Include="../Core/PerWorldState.cs" Link="Core/PerWorldState.cs" />
+    <Compile Include="../Core/ColonyStartDecision.cs" Link="Core/ColonyStartDecision.cs" />
+    <Compile Include="../Core/WorkingNotesOps.cs" Link="Core/WorkingNotesOps.cs" />
+    <Compile Include="../Agent/LlmAdapter.cs" Link="Agent/LlmAdapter.cs" />
+    <Compile Include="../Agent/LiveStateOps.cs" Link="Agent/LiveStateOps.cs" />
+    <Compile Include="../Agent/AutonomousLoopOps.cs" Link="Agent/AutonomousLoopOps.cs" />
+    <Compile Include="../Agent/ContextAssembler.cs" Link="Agent/ContextAssembler.cs" />
+    <Compile Include="../Agent/ContextBudget.cs" Link="Agent/ContextBudget.cs" />
+    <Compile Include="../Agent/ToolResultBudget.cs" Link="Agent/ToolResultBudget.cs" />
+    <Compile Include="../Agent/ToolPayloadBudget.cs" Link="Agent/ToolPayloadBudget.cs" />
+    <Compile Include="../Agent/ToolTrafficBudget.cs" Link="Agent/ToolTrafficBudget.cs" />
+    <Compile Include="../Tools/ToolArgs.cs" Link="Tools/ToolArgs.cs" />
+    <Compile Include="../Tools/DefFuzzy.cs" Link="Tools/DefFuzzy.cs" />
+    <Compile Include="../Tools/StuffResolver.cs" Link="Tools/StuffResolver.cs" />
+    <Compile Include="../Tools/FertilityOps.cs" Link="Tools/FertilityOps.cs" />
+    <Compile Include="../Tools/FarmingOps.cs" Link="Tools/FarmingOps.cs" />
+    <Compile Include="../Tools/CellMetricsOps.cs" Link="Tools/CellMetricsOps.cs" />
+    <Compile Include="../Tools/AssessBuildSiteOps.cs" Link="Tools/AssessBuildSiteOps.cs" />
+    <Compile Include="../Tools/FarmGrowthOps.cs" Link="Tools/FarmGrowthOps.cs" />
+    <Compile Include="../Tools/GrowingZoneCropOps.cs" Link="Tools/GrowingZoneCropOps.cs" />
+    <Compile Include="../Tools/ZoneConflictOps.cs" Link="Tools/ZoneConflictOps.cs" />
+    <Compile Include="../Tools/ZoneAnalysisOps.cs" Link="Tools/ZoneAnalysisOps.cs" />
+    <Compile Include="../Tools/BuildingFunctionOps.cs" Link="Tools/BuildingFunctionOps.cs" />
+    <Compile Include="../Tools/PlanSiteOps.cs" Link="Tools/PlanSiteOps.cs" />
+    <Compile Include="../Tools/TerrainSurveyOps.cs" Link="Tools/TerrainSurveyOps.cs" />
+    <Compile Include="../Tools/MineableRockOps.cs" Link="Tools/MineableRockOps.cs" />
+    <Compile Include="../Tools/ScanAreaOps.cs" Link="Tools/ScanAreaOps.cs" />
+    <Compile Include="../Tools/PowerSliceOps.cs" Link="Tools/PowerSliceOps.cs" />
+    <Compile Include="../Tools/TimeSliceOps.cs" Link="Tools/TimeSliceOps.cs" />
+    <Compile Include="../Tools/ThreatOps.cs" Link="Tools/ThreatOps.cs" />
+    <Compile Include="../Tools/BillOps.cs" Link="Tools/BillOps.cs" />
+    <Compile Include="../Tools/CheatGate.cs" Link="Tools/CheatGate.cs" />
+    <Compile Include="../Tools/ToolOutcome.cs" Link="Tools/ToolOutcome.cs" />
+    <Compile Include="../Tools/WorldSliceFormatters.cs" Link="Tools/WorldSliceFormatters.cs" />
+    <Compile Include="../Tools/DesignateAreaOps.cs" Link="Tools/DesignateAreaOps.cs" />
+    <Compile Include="../Tools/ZoneOps.cs" Link="Tools/ZoneOps.cs" />
+    <Compile Include="../Tools/KnowledgeCatalog.cs" Link="Tools/KnowledgeCatalog.cs" />
+    <Compile Include="../Core/KnowledgeStore.cs" Link="Core/KnowledgeStore.cs" />
+    <Compile Include="../Tools/KnowledgeGuard.cs" Link="Tools/KnowledgeGuard.cs" />
+    <Compile Include="../Core/PromptOverrideStore.cs" Link="Core/PromptOverrideStore.cs" />
+    <Compile Include="../Agent/PromptSource.cs" Link="Agent/PromptSource.cs" />
+    <Compile Include="../Agent/KnowledgeIndexBlock.cs" Link="Agent/KnowledgeIndexBlock.cs" />
+    <Compile Include="../Agent/PromptPatch.cs" Link="Agent/PromptPatch.cs" />
+    <Compile Include="../UI/ClipboardHelper.cs" Link="UI/ClipboardHelper.cs" />
+    <Compile Include="../UI/ChatInputOps.cs" Link="UI/ChatInputOps.cs" />
+    <Compile Include="../UI/ChatMarkdownOps.cs" Link="UI/ChatMarkdownOps.cs" />
+    <Compile Include="../UI/ZoneLabelOps.cs" Link="UI/ZoneLabelOps.cs" />
+    <Compile Include="../UI/AutomationsUiHelpers.cs" Link="UI/AutomationsUiHelpers.cs" />
+    <Compile Include="../Tools/WorkPriorityFilterOps.cs" Link="Tools/WorkPriorityFilterOps.cs" />
+    <Compile Include="../Automations/PipelineRule.cs" Link="Automations/PipelineRule.cs" />
+    <Compile Include="../Automations/AutomationMigration.cs" Link="Automations/AutomationMigration.cs" />
+    <Compile Include="../Automations/AutomationOps.cs" Link="Automations/AutomationOps.cs" />
+    <Compile Include="../Automations/AutomationKeys.cs" Link="Automations/AutomationKeys.cs" />
+    <Compile Include="../Automations/SelectorOps.cs" Link="Automations/SelectorOps.cs" />
+    <Compile Include="../Automations/CmrGatheringOps.cs" Link="Automations/CmrGatheringOps.cs" />
+    <Compile Include="../Automations/RuleValidation.cs" Link="Automations/RuleValidation.cs" />
+    <Compile Include="../Automations/AutomationTemplates.cs" Link="Automations/AutomationTemplates.cs" />
+    <Compile Include="../Automations/GoalOps.cs" Link="Automations/GoalOps.cs" />
+    <Compile Include="../Construction/ConstructionProject.cs" Link="Construction/ConstructionProject.cs" />
+    <Compile Include="../Construction/MaterialAvailability.cs" Link="Construction/MaterialAvailability.cs" />
+    <Compile Include="../Construction/TerrainSuitability.cs" Link="Construction/TerrainSuitability.cs" />
+    <Compile Include="../Construction/ApplyStatusOps.cs" Link="Construction/ApplyStatusOps.cs" />
+    <Compile Include="../Construction/AssessPayloadGate.cs" Link="Construction/AssessPayloadGate.cs" />
+    <Compile Include="../Construction/BuildSiteAssessment.cs" Link="Construction/BuildSiteAssessment.cs" />
+    <Compile Include="../Construction/FootprintOps.cs" Link="Construction/FootprintOps.cs" />
+    <Compile Include="../Construction/ShellPlanValidator.cs" Link="Construction/ShellPlanValidator.cs" />
+    <Compile Include="../Construction/PerimeterClosure.cs" Link="Construction/PerimeterClosure.cs" />
+    <Compile Include="../Construction/ProjectCellOwnership.cs" Link="Construction/ProjectCellOwnership.cs" />
+    <Compile Include="../Construction/PlacementIdempotence.cs" Link="Construction/PlacementIdempotence.cs" />
+    <Compile Include="../Construction/BuildSiteCache.cs" Link="Construction/BuildSiteCache.cs" />
+    <Compile Include="../Construction/RoomAttachmentOps.cs" Link="Construction/RoomAttachmentOps.cs" />
+    <Compile Include="../Construction/RoomPlacementOps.cs" Link="Construction/RoomPlacementOps.cs" />
+    <Compile Include="../Tools/BaseOverviewOps.cs" Link="Tools/BaseOverviewOps.cs" />
+    <Compile Include="../Tools/ColonyBuildingAuditOps.cs" Link="Tools/ColonyBuildingAuditOps.cs" />
+    <Compile Include="../Tools/ConstructionProjectOps.cs" Link="Tools/ConstructionProjectOps.cs" />
+    <Compile Include="../Tools/RoomQueryOps.cs" Link="Tools/RoomQueryOps.cs" />
+    <Compile Include="../Tools/RoofDesignationOps.cs" Link="Tools/RoofDesignationOps.cs" />
+    <Compile Include="../Tools/SlaughterDesignationOps.cs" Link="Tools/SlaughterDesignationOps.cs" />
+    <Compile Include="../Tools/HuntingReadinessOps.cs" Link="Tools/HuntingReadinessOps.cs" />
+    <Compile Include="../Tools/AlertLabelOps.cs" Link="Tools/AlertLabelOps.cs" />
+    <Compile Include="../Tools/WorkPriorityModeOps.cs" Link="Tools/WorkPriorityModeOps.cs" />
+    <Compile Include="../Tools/ColonyPriorityOps.cs" Link="Tools/ColonyPriorityOps.cs" />
+  </ItemGroup>
+</Project>

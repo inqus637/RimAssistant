@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutomationsTemplates>
+  <Template>
+    <defName>wood_stock</defName>
+    <name>Firewood: stock ≥ 200</name>
+    <trigger mode="Stock" thingDefName="WoodLog" count="200" />
+    <source selectorType="plantsMature" areaRef="none" zoneId="-1" wildOnly="false" />
+    <action designationDefName="CutPlant" cleanup="OwnOnly" />
+    <defaults intervalTicks="2500" limitPerPass="10" sortMode="score" />
+  </Template>
+  <Template>
+    <defName>food_stock</defName>
+    <name>Food: stock ≥ 300</name>
+    <trigger mode="Stock" thingDefName="Food" count="300" />
+    <source selectorType="plantsHarvestable" areaRef="none" zoneId="-1" wildOnly="true" />
+    <action designationDefName="HarvestPlant" cleanup="OwnOnly" />
+    <defaults intervalTicks="2500" limitPerPass="10" sortMode="score" />
+  </Template>
+  <Template>
+    <defName>harvest_now</defName>
+    <name>Harvest (now)</name>
+    <trigger mode="Always" count="0" />
+    <source selectorType="plantsHarvestable" areaRef="none" zoneId="-1" wildOnly="false" />
+    <action designationDefName="HarvestPlant" cleanup="OwnOnly" />
+    <defaults intervalTicks="2500" limitPerPass="10" sortMode="score" />
+  </Template>
+  <Template>
+    <defName>sow_monitor</defName>
+    <name>Sowings: monitor</name>
+    <trigger mode="Stock" count="100" />
+    <source selectorType="zoneEmptyCells" areaRef="none" zoneId="-1" wildOnly="false" />
+    <action designationDefName="Monitor" cleanup="None" />
+    <defaults intervalTicks="2500" limitPerPass="10" sortMode="score" />
+  </Template>
+  <Template>
+    <defName>ore_mine</defName>
+    <name>Ore Mining</name>
+    <trigger mode="Always" count="0" />
+    <source selectorType="oreVeins" areaRef="none" zoneId="-1" wildOnly="false" />
+    <action designationDefName="Mine" cleanup="OwnOnly" />
+    <defaults intervalTicks="2500" limitPerPass="10" sortMode="distance" />
+  </Template>
+</AutomationsTemplates>
