@@ -1,0 +1,65 @@
+name: Feature request
+description: Suggest a new tool, automation, or improvement for RimAssistant
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Please describe the player/colonist
+        problem first, the proposed solution second.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem does this feature solve? What are you trying to do in the colony?
+      placeholder: As a player I often ... but currently the agent cannot ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: |
+        What should the tool/automation do? Mention the expected HTTP endpoint or
+        tool name and JSON shape if you have something concrete in mind.
+      placeholder: A new tool `get_harvest_readiness` returning per-plant growth percent...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of RimAssistant does the request touch?
+      options:
+        - Agent tools
+        - Automations
+        - HTTP API
+        - In-game UI (chat / knowledge editor / automations)
+        - Knowledge base / playbooks
+        - Build & infrastructure
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing tools or workarounds you tried, and why they are not enough.
+    validations:
+      required: false
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Links, screenshots, related issues.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this feature is not requested yet
+          required: true
